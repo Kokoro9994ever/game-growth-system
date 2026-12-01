@@ -12,7 +12,7 @@ public final class Db {
         Properties p = new Properties();
         String file = System.getProperty("game.config", System.getenv("GAME_CONFIG"));
         if (file == null) file = "config/db.local.properties";
-        Path path = Path.of(file);
+        Path path = Paths.get(file);
         if (Files.exists(path)) try (InputStream in = Files.newInputStream(path)) { p.load(in); }
         catch (IOException e) { throw new IllegalStateException("Cannot read database config", e); }
         return p;
