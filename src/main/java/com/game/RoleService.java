@@ -8,7 +8,9 @@ public final class RoleService {
     public RoleService(){this(new RoleDao());}
     RoleService(RoleDao dao){this.dao=dao;}
     public List<Map<String,Object>> search(String keyword) throws SQLException {
-        return dao.search(keyword==null?"":keyword.trim());
+        String q=keyword==null?"":keyword.trim();
+        if(q.length()>120)throw new IllegalArgumentException("搜索内容不能超过120个字符");
+        return dao.search(q);
     }
     public void save(Integer id,String code,String name,String profession,
             String rarity,Integer template,String description) throws SQLException {
