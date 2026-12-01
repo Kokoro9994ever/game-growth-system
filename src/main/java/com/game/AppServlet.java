@@ -29,7 +29,7 @@ public class AppServlet extends HttpServlet {
                 }
                 case "/roles": case "/attributes": case "/templates": {
                     String q=Optional.ofNullable(req.getParameter("q")).orElse("").trim();req.setAttribute("q",q);
-                    if(path.equals("/roles"))req.setAttribute("rows",Db.query("SELECT r.*,t.name template_name FROM game_role r LEFT JOIN growth_template t ON r.growth_template_id=t.id WHERE r.name LIKE ? OR r.code LIKE ? ORDER BY r.id DESC","%"+q+"%","%"+q+"%"));
+                    if(path.equals("/roles"))req.setAttribute("rows",new RoleService().search(q));
                     if(path.equals("/attributes"))req.setAttribute("rows",Db.query("SELECT * FROM attribute_definition WHERE name LIKE ? OR code LIKE ? ORDER BY sort_order,id","%"+q+"%","%"+q+"%"));
                     if(path.equals("/templates"))req.setAttribute("rows",Db.query("SELECT t.*,(SELECT COUNT(*) FROM growth_rule g WHERE g.template_id=t.id) rule_count FROM growth_template t WHERE name LIKE ? ORDER BY id","%"+q+"%"));
                     if(req.getParameter("edit")!=null){
@@ -96,8 +96,7 @@ public class AppServlet extends HttpServlet {
                 String code=code(req);String profession=required(req,"profession",40);String rarity=required(req,"rarity",10);
                 if(!new HashSet<String>(Arrays.asList("R","SR","SSR")).contains(rarity))throw new IllegalArgumentException("稀有度无效");
                 String tid=req.getParameter("growth_template_id");Integer template=tid==null||tid.trim().isEmpty()?null:positive(tid);String description=optional(req,"description",500);
-                if(edit)Db.update("UPDATE game_role SET code=?,name=?,profession=?,rarity=?,growth_template_id=?,description=? WHERE id=?",code,name,profession,rarity,template,description,positive(id));
-                else Db.update("INSERT INTO game_role(code,name,profession,rarity,growth_template_id,description) VALUES(?,?,?,?,?,?)",code,name,profession,rarity,template,description);
+                new RoleService().save(edit?positive(id):null,code,name,profession,rarity,template,description);
             }else if(path.equals("/attributes")){
                 String code=code(req);String unit=optional(req,"unit",20);int order;
                 try{order=Integer.parseInt(req.getParameter("sort_order"));}catch(Exception e){throw new IllegalArgumentException("排序必须为整数");}
