@@ -13,7 +13,7 @@ public class SecurityFilter implements Filter {
         res.setHeader("X-Content-Type-Options","nosniff"); res.setHeader("X-Frame-Options","DENY");
         res.setHeader("Content-Security-Policy","default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'");
         String path=req.getServletPath();
-        if(path.startsWith("/assets/")){chain.doFilter(req,res);return;}
+        if(path.startsWith("/assets/") || path.equals("/hello") || path.equals("/health")){chain.doFilter(req,res);return;}
         res.setHeader("Cache-Control","no-store");
         HttpSession session=req.getSession();
         if(session.getAttribute("csrf")==null) session.setAttribute("csrf", UUID.randomUUID().toString());
