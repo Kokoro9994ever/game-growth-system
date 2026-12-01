@@ -5,6 +5,10 @@ if(-not $JavaHome){throw 'Set JAVA_HOME to JDK 8/11 or pass -JavaHome.'}
 if(-not $TomcatHome){throw 'Set CATALINA_HOME to Tomcat 9 or pass -TomcatHome.'}
 if(-not(Test-Path "$JavaHome\bin\java.exe")){throw 'JDK 8/11 not found; pass -JavaHome.'}
 if(-not(Test-Path "$TomcatHome\bin\catalina.bat")){throw 'Tomcat 9 not found; pass -TomcatHome.'}
+$javaVersion=(& "$JavaHome\bin\java.exe" -version 2>&1 | Out-String)
+if($javaVersion -notmatch 'version "(1\.8\.|11\.)'){throw 'Course runtime requires JDK 8 or 11.'}
+$tomcatVersion=(& "$JavaHome\bin\java.exe" -cp "$TomcatHome\lib\catalina.jar" org.apache.catalina.util.ServerInfo | Out-String)
+if($tomcatVersion -notmatch 'Apache Tomcat/9\.'){throw 'Course runtime requires Tomcat 9.'}
 $war=Join-Path $project 'target\game-growth-system.war'
 if(-not(Test-Path $war)){throw 'Build first: .\scripts\build.ps1'}
 $config=Join-Path $project 'config\db.local.properties'
