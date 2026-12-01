@@ -24,7 +24,9 @@ public final class Db {
     public static Connection open() throws SQLException {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }
         catch(ClassNotFoundException e) { throw new SQLException("MySQL JDBC driver is missing",e); }
-        return DriverManager.getConnection(get("db.url", "GAME_DB_URL", "jdbc:mysql://127.0.0.1:3306/game_growth_system?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"), get("db.user", "GAME_DB_USER", "game_growth_app"), get("db.password", "GAME_DB_PASSWORD", ""));
+        String password=get("db.password","GAME_DB_PASSWORD","");
+        if(password.trim().isEmpty())throw new SQLException("Database password is not configured");
+        return DriverManager.getConnection(get("db.url", "GAME_DB_URL", "jdbc:mysql://127.0.0.1:3306/game_growth_system?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"), get("db.user", "GAME_DB_USER", "game_growth_app"), password);
     }
     public static List<Map<String,Object>> query(String sql, Object... args) throws SQLException {
         try (Connection c = open(); PreparedStatement s = c.prepareStatement(sql)) {
