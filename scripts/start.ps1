@@ -18,7 +18,7 @@ $server=Join-Path $base 'conf\server.xml'
 if(Test-Path $server){$listen=Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue;if($listen){throw "Port $Port is already in use. Stop the running server or choose -Port."}}
 foreach($dir in @('conf','logs','temp','webapps','work','bin')){New-Item -ItemType Directory -Force (Join-Path $base $dir)|Out-Null}
 Copy-Item "$TomcatHome\conf\*" "$base\conf" -Force
-$xml=[IO.File]::ReadAllText($server).Replace('port="8080"',"port=`"$Port`"").Replace('port="8005"','port="-1"')
+$xml=[IO.File]::ReadAllText($server).Replace('port="8080"',"port=`"$Port`"").Replace('port="8005"','port="18089" address="127.0.0.1"')
 [IO.File]::WriteAllText($server,$xml,[Text.UTF8Encoding]::new($false))
 Copy-Item $war "$base\webapps\game-growth-system.war" -Force
 $env:JAVA_HOME=$JavaHome;$env:JRE_HOME=$JavaHome;$env:CATALINA_HOME=$TomcatHome;$env:CATALINA_BASE=$base
