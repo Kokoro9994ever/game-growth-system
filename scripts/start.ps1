@@ -1,9 +1,9 @@
-﻿param([string]$TomcatHome=$env:CATALINA_HOME,[string]$JavaHome=$env:JAVA_HOME,[int]$Port=8088,[switch]$Foreground)
+﻿param([string]$TomcatHome=$env:CATALINA_HOME,[string]$JavaHome=$env:JAVA_HOME,[int]$Port=18088,[switch]$Foreground)
 $ErrorActionPreference='Stop'
 $project=Split-Path $PSScriptRoot -Parent
-if(-not $JavaHome -or $JavaHome -match 'jdk8'){$JavaHome='C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot'}
-if(-not $TomcatHome){$TomcatHome='C:\Users\user\Documents\Codex\2026-10-20\qi\work\tools\apache-tomcat-9.0.123'}
-if(-not(Test-Path "$JavaHome\bin\java.exe")){throw 'JDK 21 not found; pass -JavaHome.'}
+if(-not $JavaHome){throw 'Set JAVA_HOME to JDK 8/11 or pass -JavaHome.'}
+if(-not $TomcatHome){throw 'Set CATALINA_HOME to Tomcat 9 or pass -TomcatHome.'}
+if(-not(Test-Path "$JavaHome\bin\java.exe")){throw 'JDK 8/11 not found; pass -JavaHome.'}
 if(-not(Test-Path "$TomcatHome\bin\catalina.bat")){throw 'Tomcat 9 not found; pass -TomcatHome.'}
 $war=Join-Path $project 'target\game-growth-system.war'
 if(-not(Test-Path $war)){throw 'Build first: .\scripts\build.ps1'}
