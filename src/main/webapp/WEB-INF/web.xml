@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" version="4.0">
+  <display-name>游戏角色数值与成长配置管理系统</display-name>
+  <welcome-file-list><welcome-file>home</welcome-file></welcome-file-list>
+  <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only></cookie-config><tracking-mode>COOKIE</tracking-mode></session-config>
+  <error-page><error-code>404</error-code><location>/WEB-INF/views/notfound.jsp</location></error-page>
+</web-app>

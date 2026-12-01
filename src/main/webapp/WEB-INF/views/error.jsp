@@ -1,0 +1,2 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="header.jspf" %><div class="page-heading"><div><div class="eyebrow">REQUEST NOTICE</div><h1>暂时无法完成操作</h1></div></div><section class="card error-card"><div class="alert alert-danger" role="alert"><c:out value="${error}"/></div><p class="muted">请返回相应页面检查输入后重试。未完成的配置事务不会被部分保存。</p><a class="btn btn-primary" href="${ctx}/">返回工作台</a> <button class="btn btn-light" id="go-back">返回上一页</button></section><%@ include file="footer.jspf" %>

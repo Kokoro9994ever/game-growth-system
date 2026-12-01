@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" %><%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>角色成长管理 · Growth Studio</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css"><script src="${pageContext.request.contextPath}/assets/app.js" defer></script></head><body>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<aside class="sidebar"><a class="brand" href="${ctx}/"><span class="brand-mark">G</span><span>GROWTH<span class="brand-sub">游戏数值配置工作台</span></span></a>
+<div class="nav-label">工作空间 / WORKSPACE</div><nav>
+<a class="${active == '/' ? 'active' : ''}" href="${ctx}/"><span>▦</span>概览面板</a>
+<a class="${active == '/roles' ? 'active' : ''}" href="${ctx}/roles"><span>♙</span>游戏角色</a>
+<a class="${active == '/attributes' ? 'active' : ''}" href="${ctx}/attributes"><span>≡</span>属性字典</a>
+<a class="${active == '/role-config' ? 'active' : ''}" href="${ctx}/role-config"><span>⚙</span>基础属性配置</a>
+<a class="${active == '/templates' || active == '/rules' ? 'active' : ''}" href="${ctx}/templates"><span>↗</span>成长方案</a>
+<a class="${active == '/calculate' ? 'active' : ''}" href="${ctx}/calculate"><span>◈</span>成长计算器</a></nav>
+<div class="sidebar-bottom"><span class="status-dot"></span> MySQL · 配置管理<br><small>Java 21 / Servlet / JSP</small></div></aside>
+<div class="workspace"><header class="topbar"><span>角色数值与成长配置管理系统</span><div class="user"><span class="avatar">A</span><c:out value="${sessionScope.admin}"/><form method="post" action="${ctx}/logout"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="btn btn-light btn-sm">退出登录</button></form></div></header><main>
+<c:if test="${not empty flash}"><div class="alert alert-success" role="status">✓ <c:out value="${flash}"/></div></c:if>
