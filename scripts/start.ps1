@@ -5,7 +5,16 @@ if(-not $JavaHome){throw 'Set JAVA_HOME to JDK 8/11 or pass -JavaHome.'}
 if(-not $TomcatHome){throw 'Set CATALINA_HOME to Tomcat 9 or pass -TomcatHome.'}
 if(-not(Test-Path "$JavaHome\bin\java.exe")){throw 'JDK 8/11 not found; pass -JavaHome.'}
 if(-not(Test-Path "$TomcatHome\bin\catalina.bat")){throw 'Tomcat 9 not found; pass -TomcatHome.'}
-$javaVersion=(& "$JavaHome\bin\java.exe" -version 2>&1 | Out-String)
+$versionInfo=New-Object System.Diagnostics.ProcessStartInfo
+$versionInfo.FileName=Join-Path $JavaHome 'bin\java.exe'
+$versionInfo.Arguments='-version'
+$versionInfo.UseShellExecute=$false
+$versionInfo.CreateNoWindow=$true
+$versionInfo.RedirectStandardError=$true
+$versionInfo.RedirectStandardOutput=$true
+$versionProcess=[Diagnostics.Process]::Start($versionInfo)
+$javaVersion=$versionProcess.StandardError.ReadToEnd()+$versionProcess.StandardOutput.ReadToEnd()
+$versionProcess.WaitForExit()
 if($javaVersion -notmatch 'version "(1\.8\.|11\.)'){throw 'Course runtime requires JDK 8 or 11.'}
 $tomcatVersion=(& "$JavaHome\bin\java.exe" -cp "$TomcatHome\lib\catalina.jar" org.apache.catalina.util.ServerInfo | Out-String)
 if($tomcatVersion -notmatch 'Apache Tomcat/9\.'){throw 'Course runtime requires Tomcat 9.'}
