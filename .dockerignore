@@ -1,0 +1,6 @@
+target
+runtime
+.git
+config/db.local.properties
+screenshots
+*.log
