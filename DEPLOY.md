@@ -6,14 +6,13 @@ JDK8或11、Maven3.8+、Tomcat9、MySQL8；JavaEE8 / javax.*。
 启动前检查HTTP端口（默认18088）、关闭端口18089及数据库端口均未被占用。
 
 ## 2. 获取源码
-原远端仓库目前将源码放在game-growth-system-source.zip中；仅克隆原仓库不能直接获得本次修订源码。
-本次交付game-growth-system目录即完整Maven源码，或从随附Git bundle恢复：
+仓库根目录即完整Maven项目：
 
-    git clone game-growth-system.bundle game-growth-system
+    git clone https://github.com/Kokoro9994ever/game-growth-system.git
     cd game-growth-system
-    git checkout course-javaee8
 
-该bundle保存交付分支的完整Git历史，可离线恢复。
+选择本次课程提交所在的main或course-javaee8分支。源码、SQL及脚本可直接查看，实验报告与证据位于submission/。
+离线交付也可通过git clone game-growth-system.bundle恢复。
 
 ## 3. MySQL初始化
 登录有建库权限的账户，不将密码写进命令参数：

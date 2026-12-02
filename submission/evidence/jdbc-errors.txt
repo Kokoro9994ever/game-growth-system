@@ -1,0 +1,20 @@
+CASE 1: intentionally wrong driver class
+java.lang.ClassNotFoundException: com.mysql.cj.jdbc.MissingDriver
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:387)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:418)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:352)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:351)
+	at java.lang.Class.forName0(Native Method)
+	at java.lang.Class.forName(Class.java:264)
+	at JdbcDiagnostics.main(JdbcDiagnostics.java:6)
+FIX 1: correct driver loads
+CASE 2: intentionally wrong column name
+java.sql.SQLSyntaxErrorException: Unknown column 'role_nam' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1004)
+	at com.game.Db.query(Db.java:34)
+	at JdbcDiagnostics.main(JdbcDiagnostics.java:11)
+FIX 2: use existing column name
+ROW COUNT = 5

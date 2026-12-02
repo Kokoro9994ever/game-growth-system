@@ -1,0 +1,307 @@
+[
+  {
+    "check": "未登录被引导至登录页",
+    "passed": true,
+    "detail": "http://127.0.0.1:18090/lab-equipment-borrowing-system/login.action"
+  },
+  {
+    "check": "设备列表可见",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "学生申请显示待审批",
+    "passed": true,
+    "detail": "数字示波器 x 1\n待审批\n申请人：张三\n学号：PAIR-20261202\n期望日期：2026-12-02 ~ 2026-12-04\n天数：2 天\n到期：暂无\n申请时间：2026-12-02 12:02\n\n配对部署验证：示波器借用与归还\n\n如需处理请联系管理员"
+  },
+  {
+    "check": "审批通过后状态更新",
+    "passed": true,
+    "detail": "数字示波器 x 1\n已审批\n申请人：张三\n学号：PAIR-20261202\n期望日期：2026-12-02 ~ 2026-12-04\n天数：2 天\n到期：暂无\n申请时间：2026-12-02 12:02\n\n配对部署验证：示波器借用与归还\n\n审批意见：审批通过\n\n借出"
+  },
+  {
+    "check": "借出后进入借用中",
+    "passed": true,
+    "detail": "数字示波器 x 1\n借用中\n申请人：张三\n学号：PAIR-20261202\n期望日期：2026-12-02 ~ 2026-12-04\n天数：2 天\n到期：2026-12-04\n申请时间：2026-12-02 12:02\n\n配对部署验证：示波器借用与归还\n\n审批意见：审批通过\n\n归还提醒\n报修"
+  },
+  {
+    "check": "学生归还后状态为已归还",
+    "passed": true,
+    "detail": "数字示波器 x 1\n已归还\n申请人：张三\n学号：PAIR-20261202\n期望日期：2026-12-02 ~ 2026-12-04\n天数：2 天\n到期：2026-12-04\n申请时间：2026-12-02 12:02\n\n配对部署验证：示波器借用与归还\n\n审批意见：审批通过\n\n如需处理请联系管理员"
+  },
+  {
+    "check": "操作日志记录申请借出归还",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "归还日期不晚于借用日期时拒绝",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "表单失败后可观察到已填内容未保留",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：README.md",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：pom.xml",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：scripts/build.ps1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：scripts/deploy.ps1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：scripts/verify.ps1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/BaseAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/BorrowAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/DashboardAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/EquipmentAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/LogAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/LoginAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/action/LogoutAction.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/dao/BorrowRequestDAO.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/dao/DBUtil.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/dao/EquipmentDAO.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/dao/OperationLogDAO.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/dao/UserDAO.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/filter/EncodingFilter.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/filter/LoginFilter.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/listener/DataInitializer.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/BorrowRequest.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/Equipment.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/EquipmentStatus.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/OperationLog.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/RequestStatus.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/User.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/model/UserRole.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/service/BorrowWorkflowService.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/service/EquipmentService.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/service/OperationLogService.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/service/UserService.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/util/PasswordUtil.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/util/SecurityUtil.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/java/com/example/lab/util/StringUtil.java",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/resources/log4j2.xml",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/resources/struts.xml",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/borrow-form.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/borrow-list.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/dashboard.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/equipment-form.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/equipment-list.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/error.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/login.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/jsp/logs.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/WEB-INF/web.xml",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/css/styles.css",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/index.jsp",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/uploads/equipment/3d-printer.svg",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/uploads/equipment/5_1782202825869_26ed7be3-31a1-4128-89d6-cae15e39f4fb.png",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/uploads/equipment/centrifuge.svg",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/uploads/equipment/microcontroller.svg",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "源码未修改：src/main/webapp/uploads/equipment/oscilloscope.svg",
+    "passed": true,
+    "detail": ""
+  }
+]

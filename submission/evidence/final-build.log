@@ -1,0 +1,56 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.game:game-growth-system >---------------------
+[INFO] Building game-growth-system 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 24710 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ game-growth-system ---
+[INFO] Deleting C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ game-growth-system ---
+[INFO] skip non existing resourceDirectory C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ game-growth-system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug target 1.8] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ game-growth-system ---
+[INFO] skip non existing resourceDirectory C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ game-growth-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug target 1.8] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ game-growth-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.game.GrowthCalculatorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in com.game.GrowthCalculatorTest
+[INFO] Running com.game.PasswordsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.game.PasswordsTest
+[INFO] Running com.game.RoleServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.game.RoleServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ game-growth-system ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [game-growth-system] in [C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\target\game-growth-system]
+[INFO] Processing war project
+[INFO] Copying webapp resources [C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\src\main\webapp]
+[INFO] Building war: C:\Users\user\Desktop\JavaEEʵ��ɹ�\game-growth-system\target\game-growth-system.war
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.805 s
+[INFO] Finished at: 2026-12-02T13:38:16+08:00
+[INFO] ------------------------------------------------------------------------

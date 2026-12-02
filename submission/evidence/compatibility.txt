@@ -1,0 +1,5 @@
+Compiled class files: 9
+Class major versions: [52] (Java 8)
+Source scan: no forbidden package imports
+Servlet API: javax.servlet-api:4.0.1, provided
+Tomcat: 9.0.123

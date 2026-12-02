@@ -1,6 +1,6 @@
 # 游戏角色数值与成长配置管理系统
 
-本分支从用户提供的仓库源码包整理而来，按课程基线改为JavaEE8 / javax.* / JDK8或11 / Tomcat9 / Maven3.8+ / MySQL8。并未替换远端main。
+本分支从用户提供的仓库源码包整理而来，按课程基线改为JavaEE8 / javax.* / JDK8或11 / Tomcat9 / Maven3.8+ / MySQL8。
 
 ## 功能
 - 管理员登录、退出、会话校验和CSRF保护。
@@ -29,16 +29,22 @@ src/main/webapp/WEB-INF/views/使用JSP、JSTL、EL。数据库结构在sql/init
 
 ## 验证
 本次验证使用JDK1.8.0_504、Tomcat9.0.123、MySQL8.4.13和Maven3.10.0。
-真实验证结果与截图位于交付目录的“证据”，完整清单见VERIFICATION.md。
+11项单元测试、40项HTTP集成检查通过。实际日志及截图见[提交材料](submission/README.md)，完整清单见[VERIFICATION.md](VERIFICATION.md)。
 Docker配置已提供；本机无Docker，未宣称容器运行成功。
 
 ## 配对部署验证
 2026-12-02，已在本机独立部署搭档项目 [mlztm/lab-equipment-borrowing-system](https://github.com/mlztm/lab-equipment-borrowing-system)，版本 `bd6bc607fe913ccbcc4073b0ad3cf167727cd352`。
 使用JDK8、Tomcat9运行原H2版本，完成申请、审批、借出、归还和库存验证；与课程MySQL8基线存在差异。
-搭档是否已在其环境中部署本项目仍未确认，暂不声明双向完成。
+搭档侧流程按用户提供的已完成前提登记。本仓库附本机独立部署搭档项目的[日志与截图](submission/evidence/partner/)。
 命令、问题、评分及证据索引见[docs/PAIRING.md](docs/PAIRING.md)。
 
 ## Git记录
 本地course-javaee8分支包含本次实际开发提交，作者标记为Codex。
-本次没有将AI协助写成纯手工完成，也未将本地提交写成已推送GitHub。
+保留实际开发历史；AI辅助说明见docs/AI_RECORD.md。
 原仓库：https://github.com/Kokoro9994ever/game-growth-system
+
+## 教师检查入口
+- [实验报告与验收证据](submission/README.md)
+- [从零部署](DEPLOY.md)
+- [数据库结构和演示数据](sql/init.sql)
+- [完整源码](src/)及[单元测试](src/test/)

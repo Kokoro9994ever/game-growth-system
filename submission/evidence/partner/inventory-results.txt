@@ -1,0 +1,3 @@
+03-equipment-before: 数字示波器 可借/总库存=8/8 (PASS)
+08-equipment-borrowed: 数字示波器 可借/总库存=7/8 (PASS)
+10-equipment-restored: 数字示波器 可借/总库存=8/8 (PASS)

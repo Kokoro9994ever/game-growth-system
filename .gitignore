@@ -7,3 +7,6 @@
 
 .env
 *.pid
+
+!/submission/evidence/*.log
+!/submission/evidence/partner/*.log

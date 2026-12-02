@@ -1,0 +1,42 @@
+PASS: database health and servlet endpoint
+PASS: Unauthenticated access redirects to login
+PASS: Local stylesheet served without authentication
+PASS: Local JavaScript served without authentication
+PASS: Login JSP compiles
+PASS: Wrong password rejected
+PASS: Administrator login succeeds
+PASS: JSP route / returns HTTP 200
+PASS: JSP route /roles returns HTTP 200
+PASS: JSP route /attributes returns HTTP 200
+PASS: JSP route /templates returns HTTP 200
+PASS: JSP route /role-config returns HTTP 200
+PASS: JSP route /rules returns HTTP 200
+PASS: JSP route /calculate?roleId=1&level=10 returns HTTP 200
+PASS: Demo warrior HP at level 10 = 2280
+PASS: Level zero rejected
+PASS: Level above maximum rejected
+PASS: SQL injection search treated as literal text
+PASS: Invalid CSRF token rejected
+PASS: Create attribute
+PASS: Created attribute is searchable
+PASS: Edit attribute
+PASS: Duplicate attribute code rejected
+PASS: Create growth template
+PASS: Edit growth template
+PASS: Create role and assign template
+PASS: Created role is searchable
+PASS: Edit role
+PASS: Stored text is HTML escaped
+PASS: Save role base attributes
+PASS: Save growth rules
+PASS: All configured attributes: 100.5 + 2.75 x 9 = 125.25
+PASS: Level 1 equals base value
+PASS: Negative attribute value rejected
+PASS: Invalid batch causes complete transaction rollback
+PASS: Delete attribute with dependent values and rules
+PASS: Delete template assigned to role
+PASS: Deleted template leaves role valid with zero growth
+PASS: Delete role
+PASS: Logout succeeds
+PASS: Session invalidated after logout
+SUCCESS: 40 integration checks passed.
