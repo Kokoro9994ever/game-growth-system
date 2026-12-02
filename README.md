@@ -33,8 +33,10 @@ src/main/webapp/WEB-INF/views/使用JSP、JSTL、EL。数据库结构在sql/init
 Docker配置已提供；本机无Docker，未宣称容器运行成功。
 
 ## 配对部署验证
-待验证。尚未提供搭档仓库、姓名、独立部署环境及其证据，不能写成“已由搭档独立部署成功”。
-验收记录见docs/PAIRING.md，完成后须填入真实仓库链接及证据路径。
+2026-12-02，已在本机独立部署搭档项目 [mlztm/lab-equipment-borrowing-system](https://github.com/mlztm/lab-equipment-borrowing-system)，版本 `bd6bc607fe913ccbcc4073b0ad3cf167727cd352`。
+使用JDK8、Tomcat9运行原H2版本，完成申请、审批、借出、归还和库存验证；与课程MySQL8基线存在差异。
+搭档是否已在其环境中部署本项目仍未确认，暂不声明双向完成。
+命令、问题、评分及证据索引见[docs/PAIRING.md](docs/PAIRING.md)。
 
 ## Git记录
 本地course-javaee8分支包含本次实际开发提交，作者标记为Codex。
