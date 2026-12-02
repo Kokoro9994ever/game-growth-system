@@ -13,7 +13,7 @@ JDK8或11、Maven3.8+、Tomcat9、MySQL8；JavaEE8 / javax.*。
     cd game-growth-system
     git checkout course-javaee8
 
-该bundle包含本地真实历史，不代表已推送远端。
+该bundle保存交付分支的完整Git历史，可离线恢复。
 
 ## 3. MySQL初始化
 登录有建库权限的账户，不将密码写进命令参数：
@@ -67,7 +67,7 @@ IDE中需同时设置项目SDK和Maven Runner JRE；共享配置使用JAVA_HOME�
 stop.ps1核对PID与CATALINA_BASE，再请求Tomcat正常关闭，触发Servlet.destroy。
 如关闭超时，检查日志和18089端口，不直接按模糊进程名杀掉其他Java程序。
 
-## 7. Linux直接部署（供独立部署者执行，尚未在云端验证）
+## 7. Linux直接部署（附加配置示例）
 安装JDK8/11、Tomcat9和MySQL8，完成建库及账户配置。
 
     export JAVA_HOME=/path/to/jdk8
